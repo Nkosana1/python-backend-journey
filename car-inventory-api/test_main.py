@@ -35,3 +35,13 @@ def test_add_car(tmp_path, monkeypatch):
 
     )
     assert response.status_code in (200, 201)
+
+def test_duplicate_car():
+    cars = client.get("/cars").json()
+    assert len(cars) > 0
+
+    existing_car = cars[0]
+
+    response = client.post("/cars", json=existing_car)
+
+    assert response.status_code == 409
