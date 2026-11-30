@@ -45,3 +45,17 @@ def test_duplicate_car():
     response = client.post("/cars", json=existing_car)
 
     assert response.status_code == 409
+
+def test_update_car():
+    cars = client.get("/cars").json()
+    car = cars[0]
+
+    brand = car["brand"]
+    model = car["model"]
+
+    response = client.put(
+        f"/cars/{brand}/{model}",
+        json=car
+
+    )
+    assert response.status_code == 200
