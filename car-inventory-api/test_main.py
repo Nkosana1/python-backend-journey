@@ -59,3 +59,18 @@ def test_update_car():
 
     )
     assert response.status_code == 200
+
+def test_delete_car(tmp_path,monkeypatch):
+    monkeypatch.chdir(tmp_path)
+
+    (tmp_path / "cars.json").write_text(
+     '[{"brand": "Ferrari", "model": "F40"}]'
+    )
+
+    response = client.delete("/cars/Ferrari/F40")
+
+    assert response.status_code == 200
+
+    response = client.get("/cars/Ferrari/F40")
+
+    assert response.status_code == 404
