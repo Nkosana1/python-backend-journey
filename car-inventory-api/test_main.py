@@ -74,3 +74,12 @@ def test_delete_car(tmp_path,monkeypatch):
     response = client.get("/cars/Ferrari/F40")
 
     assert response.status_code == 404
+
+def test_invalid_car():
+    response = client.post(
+        "/cars",  
+        json={"brand": "Ferrari"}
+
+    )
+
+    assert response.status_code == 422
