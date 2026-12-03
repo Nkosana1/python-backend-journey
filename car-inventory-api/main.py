@@ -7,7 +7,13 @@ class Car(BaseModel):
     brand: str
     model: str
 
-app = FastAPI()
+app = FastAPI(
+    title="Car Inventory API",
+    description="A REST API for managing vehicle inventory.",
+    version="1.0.0"    
+
+
+)
 
 def load_cars():
     with open("cars.json", "r") as file:
