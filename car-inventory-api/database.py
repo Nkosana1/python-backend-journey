@@ -12,3 +12,11 @@ def get_connection():
 
 
     )
+
+def get_all_cars():
+    with get_connection() as conn:
+        with conn.cursor() as cursor:
+            cursor.executed(
+                "SELECT id, brand, model FROM cars"
+            )
+            return cursor.fetchall()
