@@ -16,7 +16,7 @@ def get_connection():
 def get_all_cars():
     with get_connection() as conn:
         with conn.cursor() as cursor:
-            cursor.executed(
-                "SELECT id, brand, model FROM cars"
+            cursor.execute(
+                "SELECT id, brand, model FROM cars ORDER BY id"
             )
             return cursor.fetchall()
