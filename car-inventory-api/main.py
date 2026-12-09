@@ -3,6 +3,8 @@ from pydantic import BaseModel
 import json
 from fastapi import FastAPI, HTTPException
 
+from database import get_all_cars
+
 class Car(BaseModel):
     brand: str
     model: str
@@ -147,3 +149,7 @@ def get_car(brand: str, model: str):
         detail="Car not found!"
 
     )
+
+@app.get("/cars/db")
+def read_database_cars():
+    return get_all_cars()
