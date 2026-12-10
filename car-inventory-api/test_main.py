@@ -83,3 +83,17 @@ def test_invalid_car():
     )
 
     assert response.status_code == 422
+
+def test_get_database_cars():
+    response = client.get("/cars/db")
+
+    assert response.status_code == 200
+
+    cars = response.json()
+
+    assert isinstance(cars, list)
+    assert len(cars) > 0
+
+    assert "id" in cars[0]
+    assert "brand" in cars[0]
+    assert "model" in cars[0]

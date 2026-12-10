@@ -1,5 +1,6 @@
 import os
 import psycopg
+from psycopg.rows import dict_row
 
 def get_connection():
     return psycopg.connect(
@@ -15,7 +16,7 @@ def get_connection():
 
 def get_all_cars():
     with get_connection() as conn:
-        with conn.cursor() as cursor:
+        with conn.cursor(row_factory=dict_row) as cursor:
             cursor.execute(
                 "SELECT id, brand, model FROM cars ORDER BY id"
             )
