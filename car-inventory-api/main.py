@@ -3,7 +3,7 @@ from pydantic import BaseModel
 import json
 from fastapi import FastAPI, HTTPException
 
-from database import get_all_cars
+from database import get_all_cars, add_car_to_db
 
 class Car(BaseModel):
     brand: str
@@ -153,3 +153,8 @@ def get_car(brand: str, model: str):
 @app.get("/cars/db")
 def read_database_cars():
     return get_all_cars()
+
+
+@app.post("/cars/db", status_code=201)
+def create_database_car(car: Car):
+    return add_car_to_db(car.brand, car.model)

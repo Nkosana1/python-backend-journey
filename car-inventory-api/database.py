@@ -21,3 +21,23 @@ def get_all_cars():
                 "SELECT id, brand, model FROM cars ORDER BY id"
             )
             return cursor.fetchall()
+
+
+def add_car_to_db(brand, model):
+    with get_connection() as conn:
+        with conn.cursor(row_factory=dict_row) as cursor:
+            cursor.execute(
+                """
+                INSERT INTO cars (brand, model)
+                VALUES (%s, %s)
+                RETURNING id, brand, model
+                """,
+                (brand, model)
+            )
+    
+            car = cursor.fetchone()
+            conn.commit()
+   
+            return car
+
+            
