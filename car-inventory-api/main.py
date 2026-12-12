@@ -4,6 +4,7 @@ import json
 from fastapi import FastAPI, HTTPException
 
 from database import get_all_cars, add_car_to_db
+from psycopg.errors import UniqueViolation
 
 class Car(BaseModel):
     brand: str
@@ -157,4 +158,14 @@ def read_database_cars():
 
 @app.post("/cars/db", status_code=201)
 def create_database_car(car: Car):
-    return add_car_to_db(car.brand, car.model)
+    try:
+        return add_car_to_db(car.brand, car.model)
+    except UniqueViolation:
+        raise HTTPException(
+            status_code=409,
+            detail="This car already exists!"
+        )
+
+
+
+
