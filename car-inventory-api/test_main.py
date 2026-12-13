@@ -97,3 +97,71 @@ def test_get_database_cars():
     assert "id" in cars[0]
     assert "brand" in cars[0]
     assert "model" in cars[0]
+
+
+def test_create_database_car():
+    from uuid import uuid4
+    from database import get_connection
+
+    brand = "Test Ferrari"
+    model = uuid4().hex
+
+    try:
+        response = client.post(
+            "/cars/db",
+            json={"brand": brand, "model": model}
+        )
+
+        assert response.status_code == 201
+
+        car = response.json()
+
+        assert car["brand"] == brand
+        assert car["model"] == model
+        assert "id" in car
+
+    finally:
+        with get_connection() as conn:
+            with conn.cursor() as cursor:
+                cursor.execute(
+                    "DELETE FROM cars WHERE brand = %s AND model = %s",
+                    (brand, model)
+                )
+                conn.commit()
+
+
+def test_duplicate_database_car():
+    from uuid import uuid4
+    from database import get_connection
+
+    brand = "Test Lamborghini"
+    model = uuid4().hex
+
+    try:
+        response = client.post(
+            "/cars/db",
+            json={"brand": brand, "model": model }
+        )
+
+        assert response.status_code == 201
+
+        duplicate = client.post(
+            "/cars/db",
+            json={
+                "brand": brand.lower(),
+                "model": model.upper()
+            }
+        )
+
+        assert duplicate.status_code == 409
+        assert duplicate.json()["detail"] == "This car already exists!"
+   
+
+    finally:
+        with get_connection() as conn:
+            with conn.cursor() as cursor:
+                cursor.execute(
+                    "DELETE FROM cars WHERE LOWER(brand) = LOWER(%s) AND LOWER(model) = LOWER(%s)",
+                    (brand, model)
+                )
+                conn.commit()
