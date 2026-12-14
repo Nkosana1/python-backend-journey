@@ -40,4 +40,15 @@ def add_car_to_db(brand, model):
    
             return car
 
+
+
+def get_car_by_id(car_id):
+    with get_connection() as conn:
+        with conn.cursor(row_factory=dict_row) as cursor:
+            cursor.execute(
+                "SELECT id, brand, model FROM cars WHERE id = %s",
+                (car_id,)
+            )
+            return cursor.fetchone()
+
             
