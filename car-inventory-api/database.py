@@ -51,4 +51,22 @@ def get_car_by_id(car_id):
             )
             return cursor.fetchone()
 
+
+def update_car_in_db(car_id, brand, model): 
+    with get_connection() as conn:
+        with conn.cursor(row_factory=dict_row) as cursor:
+            cursor.execute(
+                """
+                UPDATE cars
+                SET brand = %s, model = %s
+                WHERE id = %s
+                RETURNING id, brand, model
+                """,
+                (brand, model, car_id)
+            )
+
+            car = cursor.fetchone()
+            conn.commit()
+
+            return car
             

@@ -5,6 +5,8 @@ from fastapi import FastAPI, HTTPException
 
 from database import get_all_cars, add_car_to_db
 from psycopg.errors import UniqueViolation
+from database import get_car_by_id
+from database import update_car_in_db
 
 class Car(BaseModel):
     brand: str
@@ -92,6 +94,28 @@ def health_check():
 
     }
 
+@app.put("/cars/db/{car_id}")
+def update_database_car(car_id: int, car: Car):
+    try:
+        updated_car = update_car_in_db(
+            car_id, car.brand, car.model
+        )
+
+        if updated_car is None:
+            raise HTTPException(
+                status_code=404,
+                detail="Car not found!"
+            )
+        return updated_car
+
+    except UniqueViolation:
+        raise HTTPException(
+            status_code=409,
+            detail="This car already exists!"
+        )
+
+
+
 @app.put("/cars/{brand}/{model}")
 def update_car(brand: str, model: str, updated_car: Car):
     cars = load_cars()
@@ -133,6 +157,19 @@ def update_car(brand: str, model: str, updated_car: Car):
     )
 
 
+@app.get("/cars/db/{car_id}")
+def read_database_car(car_id: int):
+    car = get_car_by_id(car_id)
+
+    if car is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Car not found!"
+        )
+    return car
+
+
+
 @app.get("/cars/{brand}/{model}")
 def get_car(brand: str, model: str):
     cars = load_cars()
@@ -165,7 +202,5 @@ def create_database_car(car: Car):
             status_code=409,
             detail="This car already exists!"
         )
-
-
 
 

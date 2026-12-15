@@ -165,3 +165,77 @@ def test_duplicate_database_car():
                     (brand, model)
                 )
                 conn.commit()
+
+
+
+def test_get_database_car_by_id():
+    response = client.get("/cars/db/3")
+
+    assert response.status_code == 200
+
+    car = response.json()
+
+    assert car["id"] == 3
+    assert car["brand"] == "Lamborghini"
+    assert car["model"] == "Revuelto V12"
+
+
+def test_database_car_not_found():
+    response = client.get("/cars/db/999999")
+
+    assert response.status_code == 404
+    assert response.json()["detail"] == "Car not found!"
+
+
+
+def test_update_database_car():
+    from uuid import uuid4
+    from database import get_connection
+
+    brand = "Test Lamborghini"
+    model = uuid4().hex
+
+    with get_connection() as conn:
+        with conn.cursor() as cursor:
+            cursor.execute(
+                "INSERT INTO cars (brand, model) VALUES (%s, %s) RETURNING id",
+                (brand, model)
+            )
+            car_id = cursor.fetchone()[0]
+        conn.commit()
+
+    try:
+        response = client.put(
+            f"/cars/db/{car_id}",
+            json={
+                "brand": brand,
+                "model": model + "V12"
+            }
+        )
+
+        assert response.status_code == 200
+
+        response = client.get(f"/cars/db/{car_id}")
+
+        assert response.status_code == 200
+        assert response.json()["model"] == model + "V12"
+
+    finally:
+        with get_connection() as conn:
+            with conn.cursor() as cursor:
+                cursor.execute(
+                    "DELETE FROM cars WHERE id = %s",
+                    (car_id,)
+                )
+            conn.commit()
+
+def test_update_database_car_not_found():
+    response = client.put(
+        "/cars/db/999999",
+        json={
+            "brand": "Ferrari",
+            "model": "F80"
+        }
+    )
+
+    assert response.status_code == 404
