@@ -1,3 +1,4 @@
+import uuid
 from fastapi.testclient import TestClient
 from main import app
 
@@ -238,4 +239,24 @@ def test_update_database_car_not_found():
         }
     )
 
+    assert response.status_code == 404
+
+
+
+def test_delete_database_car():
+    response = client.post(
+        "/cars/db",
+        json={
+            "brand": "Test Lamborghini",
+            "model": str(uuid.uuid4())
+        }
+    )
+
+    assert response.status_code == 201
+    car_id = response.json()["id"]
+
+    response = client.delete(f"/cars/db/{car_id}")
+    assert response.status_code == 200
+
+    response = client.get(f"/cars/db/{car_id}")
     assert response.status_code == 404

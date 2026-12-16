@@ -7,6 +7,7 @@ from database import get_all_cars, add_car_to_db
 from psycopg.errors import UniqueViolation
 from database import get_car_by_id
 from database import update_car_in_db
+from database import delete_car_from_db
 
 class Car(BaseModel):
     brand: str
@@ -60,6 +61,23 @@ def add_car(car: Car):
         "car": car   
 
     }
+
+
+@app.delete("/cars/db/{car_id}")
+def delete_database_car(car_id: int):
+    car = delete_car_from_db(car_id)
+
+    if car is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Car not found!"
+        )
+
+    return {
+        "message": "Car delete successfully!",
+        "car": car
+    }
+
 
 
 @app.delete("/cars/{brand}/{model}", status_code=200)
@@ -202,5 +220,6 @@ def create_database_car(car: Car):
             status_code=409,
             detail="This car already exists!"
         )
+
 
 
