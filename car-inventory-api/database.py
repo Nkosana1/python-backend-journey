@@ -4,9 +4,9 @@ from psycopg.rows import dict_row
 
 def get_connection():
     return psycopg.connect(
-        host="localhost",
-        port=5432,
-        dbname="car_inventory",
+        host=os.getenv("DB_HOST", "localhost"),
+        port=int(os.getenv("DB_PORT", "5432")),
+        dbname=os.getenv("DB_NAME", "car_inventory"),
         user=os.environ["DB_USER"],
         password=os.environ["DB_PASSWORD"]
 
