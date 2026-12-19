@@ -1,0 +1,41 @@
+{
+ "services": {
+   "api": {
+     "build": ".",
+     "ports": ["127.0.0.1:8000:8000"],
+     "environment": {
+       "DB_HOST": "db",
+       "DB_PORT": "5432",
+       "DB_NAME": "car_inventory",
+       "DB_USER": "car_app",
+       "DB_PASSWORD": "${DB_PASSWORD:?Set DB_PASSWORD}"
+     },
+     "depends_on": {
+       "db": {
+         "condition": "service_healthy"
+       }
+     }
+   },
+   "db": {
+     "image": "postgres:17",
+     "environment": {
+       "POSTGRES_DB": "car_inventory",
+       "POSTGRES_USER": "car_app",
+       "POSTGRES_PASSWORD": "${DB_PASSWORD:?Set DB_PASSWORD}"
+     },
+     "volumes": [
+       "postgres_data:/var/lib/postgresql/data",
+       "./database.sql:/docker-entrypoint-initdb.d/01-init.sql:ro"
+     ],
+     "healthcheck": {
+       "test": ["CMD-SHELL", "pg_isready -U car_app -d car_inventory"],
+       "interval": "5s",
+       "timeout": "5s",
+       "retries": 10
+     }
+   }
+ },
+ "volumes": {
+   "postgres_data": {}
+ }
+}
