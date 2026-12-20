@@ -170,15 +170,29 @@ def test_duplicate_database_car():
 
 
 def test_get_database_car_by_id():
-    response = client.get("/cars/db/3")
+    response = client.post(
+        "/cars/db",
+        json={
+            "brand": "Test Ferrari",
+            "model": str(uuid.uuid4())
+        }
+    )
 
-    assert response.status_code == 200
-
+    assert response.status_code == 201
     car = response.json()
+    car_id = car["id"]
 
-    assert car["id"] == 3
-    assert car["brand"] == "Lamborghini"
-    assert car["model"] == "Revuelto V12"
+    try:
+        response = client.get(f"/cars/db/{car_id}")
+
+        assert response.status_code == 200
+        assert response.json()["id"] == car_id
+        assert response.json()["brand"] == car["brand"]
+        assert response.json()["model"] == car["model"]
+
+    finally:
+        client.delete(f"/cars/db/{car_id}")
+  
 
 
 def test_database_car_not_found():
