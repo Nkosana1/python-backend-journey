@@ -9,6 +9,28 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+ 
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: car_inventory_test
+          POSTGRES_USER: car_app
+          POSTGRES_PASSWORD: ci_test_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U car_app -d car_inventory_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DB_HOST: localhost
+      DB_PORT: "5432"
+      DB_NAME: car_inventory_test
+      DB_USER: car_app
+      DB_PASSWORD: ci_test_password
 
     steps:
       - name: Checkout repository
@@ -26,3 +48,13 @@ jobs:
       - name: Check Python syntax
         working-directory: car-inventory-api
         run: python -m compileall main.py database.py
+
+      - name: Initialize test database
+        working-directory: car-inventory-api
+        env:
+          PGPASSWORD: ci_test_password
+        run: psql -h localhost -U car_app -d car_inventory_test -v ON_ERROR_STOP=1 -f database.sql
+
+      - name: Run automated tests
+        working-directory: car-inventory-api
+        run: python -m pytest test_main.py -v
