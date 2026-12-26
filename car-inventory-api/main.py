@@ -2,6 +2,7 @@ from pydantic import BaseModel
 
 import json
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 
 from database import get_all_cars, add_car_to_db
 from psycopg.errors import UniqueViolation
@@ -19,6 +20,14 @@ app = FastAPI(
     version="1.0.0"    
 
 
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://127.0.0.1:5500"],
+    allow_credentials=False,
+    allow_methods=["GET"],
+    allow_headers=["*"],
 )
 
 def load_cars():

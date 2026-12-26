@@ -38,3 +38,25 @@ row.appendChild(modelCell);
 
 carList.appendChild(row);
 });
+
+
+async function fetchCars() {
+    try {
+        const response = await fetch(
+            "http://127.0.0.1:8000/cars/db"
+        );
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch cars");
+        }
+
+        const data = await response.json();
+
+        console.log("Database vehicles:", data);
+
+    } catch (error) {
+        console.error("Error:", error);
+    }
+}
+
+fetchCars();
