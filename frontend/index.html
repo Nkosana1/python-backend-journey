@@ -4,7 +4,7 @@
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <title>Car Inventory Dashboard</title>
-      <link rel="stylesheet" href="style.css">
+      <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -14,6 +14,20 @@
 </header>
 
 <main>
+      <section>
+             <h2>Add New Vehicle</h2>
+
+             <form id="add-car-form">
+
+              <label for="brand">Brand</label>
+              <input type="text" id="brand" placeholder="Enter car brand" required>
+              <label for="model">Model</label>
+              <input type="text" id="model" placeholder="Enter car model" required>
+
+              <button type="submit">Add Vehicle</button>
+          </form>
+     </section>
+
     <h2>Available Vehicles</h2>
 
     <table>
@@ -29,6 +43,7 @@
 </tbody>
 </table>
 </main>
+     
 
 <script src="script.js"></script>
 </body>

@@ -48,3 +48,45 @@ async function fetchCars() {
 }
 
 fetchCars();
+
+
+const carForm = document.getElementById("add-car-form");
+
+carForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const brand = document.getElementById("brand").value.trim();
+    const model = document.getElementById("model").value.trim();
+
+    if (!brand || !model) {
+        alert("Please enter a brand and model.");
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            "http://127.0.0.1:8000/cars/db",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ brand, model })
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Failed to add vehicle");
+        }
+
+        carForm.reset();
+        await fetchCars();
+
+        alert("Vehicle added successfully!");
+
+    } catch (error) {
+        console.error("Error:", error);
+        alert("Failed to add vehicle.");
+    }
+});
+

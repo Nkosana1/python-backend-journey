@@ -48,3 +48,35 @@ color: white;
 tr:hover {
 background-color: #334155;
 }
+
+
+#add-car-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    background-color: #1e293b;
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+#add-car-form input {
+    padding: 12px;
+    background-color: #0f172a;
+    color: white;
+    border: 1px solid #475569;
+    border-radius: 6px;
+}
+
+#add-car-form button {
+    padding: 12px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#add-car-form button:hover {
+    background-color: #1d4ed8;
+}
