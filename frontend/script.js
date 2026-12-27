@@ -1,44 +1,29 @@
 console.log("Car Inventory Dashboard started");
 
-const appName = "Car Inventory Dashboard";
-
-let totalCars = 3;
-
-const cars = [
-    {id: 1, brand: "Ferrari", model: "F40"},
-    {id: 2, brand: "Toyota", model: "GR Supra"},
-    {id: 4, brand: "Porsche", model: "911 GT3 RS"}
-];
-
-console.log(appName);
-console.log("Total vehicles:", totalCars);
-
-for (const car of cars) {
-    console.log(car);
-}
-
-
 const carList = document.getElementById("car-list");
 
-cars.forEach(function(car) {
-const row = document.createElement("tr");
+function renderCars(cars) {
+    carList.innerHTML = "";
 
-const idCell = document.createElement("td");
-idCell.textContent = car.id;
+    cars.forEach(function(car) {
+        const row = document.createElement("tr");
 
-const brandCell = document.createElement("td");
-brandCell.textContent = car.brand;
+        const idCell = document.createElement("td");
+        idCell.textContent = car.id;
 
-const modelCell = document.createElement("td");
-modelCell.textContent = car.model;
+        const brandCell = document.createElement("td");
+        brandCell.textContent = car.brand;
 
-row.appendChild(idCell);
-row.appendChild(brandCell);
-row.appendChild(modelCell);
+        const modelCell = document.createElement("td");
+        modelCell.textContent = car.model;
 
-carList.appendChild(row);
-});
+        row.appendChild(idCell);
+        row.appendChild(brandCell);
+        row.appendChild(modelCell);
 
+        carList.appendChild(row);
+    });
+}
 
 async function fetchCars() {
     try {
@@ -53,6 +38,9 @@ async function fetchCars() {
         const data = await response.json();
 
         console.log("Database vehicles:", data);
+        console.log("Total vehicles:", data.length);
+
+        renderCars(data);
 
     } catch (error) {
         console.error("Error:", error);
