@@ -21,6 +21,16 @@ function renderCars(cars) {
         row.appendChild(brandCell);
         row.appendChild(modelCell);
 
+        const actionCell = document.createElement("td");
+        const deleteButton = document.createElement("button");
+
+        deleteButton.textContent = "Delete";
+        deleteButton.className = "delete-btn";
+        deleteButton.type = "button";
+
+        actionCell.appendChild(deleteButton);
+        row.appendChild(actionCell);
+
         carList.appendChild(row);
     });
 }
