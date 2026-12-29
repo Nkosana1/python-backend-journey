@@ -27,6 +27,9 @@ function renderCars(cars) {
         deleteButton.textContent = "Delete";
         deleteButton.className = "delete-btn";
         deleteButton.type = "button";
+        deleteButton.addEventListener("click", function(){
+            deleteCar(car.id);
+        });
 
         actionCell.appendChild(deleteButton);
         row.appendChild(actionCell);
@@ -100,3 +103,33 @@ carForm.addEventListener("submit", async function(event) {
     }
 });
 
+async function deleteCar(id) {
+    const confirmed = confirm(
+        "Are you sure you want to delete this vehicle?"
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `http://127.0.0.1:8000/cars/db/${id}`,
+            {
+                method: "DELETE"
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Failed to delete vehicle");
+        }
+
+        await fetchCars();
+
+        alert("Vehicle deleted successfully!");
+
+    } catch (error) {
+        console.error("Error:", error);
+        alert("Failed to delete vehicle.");
+    }
+}
