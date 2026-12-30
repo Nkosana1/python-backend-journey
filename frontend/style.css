@@ -94,3 +94,19 @@ background-color: #334155;
 .delete-btn:hover {
     background-color: #b91c1c;
 }
+
+
+.edit-btn {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-right: 8px;
+}
+
+.edit-btn:hover {
+    background-color: #1d4ed8;
+}

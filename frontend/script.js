@@ -31,6 +31,18 @@ function renderCars(cars) {
             deleteCar(car.id);
         });
 
+        const editButton = document.createElement("button");
+       
+        editButton.textContent = "Edit";
+        editButton.className = "edit-btn";
+        editButton.type = "button";
+        editButton.addEventListener("click", function() {
+            alert("Editing:" + car.brand + "" + car.model);
+        });
+
+
+        actionCell.appendChild(editButton);
+
         actionCell.appendChild(deleteButton);
         row.appendChild(actionCell);
 
