@@ -36,8 +36,67 @@ function renderCars(cars) {
         editButton.textContent = "Edit";
         editButton.className = "edit-btn";
         editButton.type = "button";
-        editButton.addEventListener("click", function() {
-            alert("Editing:" + car.brand + "" + car.model);
+
+        editButton.addEventListener("click", async () => {
+            const updatedBrand = prompt(
+                "Enter new brand:",
+                car.brand
+            );  
+
+            if (updatedBrand === null) {
+                return;
+            }      
+
+            const updatedModel = prompt(
+                "Enter new model:",
+                car.model
+            );
+
+            if (updatedModel === null) {
+                return;
+            }
+
+            try {
+                const response = await fetch(
+                    `http://127.0.0.1:8000/cars/db/${car.id}`,
+                    {
+
+                        method: "PUT",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            brand: updatedBrand,
+                            model: updatedModel
+
+                        })
+
+                     }
+
+                );
+
+                if (!response.ok) {
+                    throw new Error("Failed to update vehicle");
+
+                }
+
+                alert("Vehicle updated successfully!");
+
+                await fetchCars();
+
+            } catch (error) {
+
+                console.error(error);
+
+                alert("Failed to update vehicle!");
+
+            }
+
+
+
+
+            
         });
 
 
