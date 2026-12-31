@@ -204,3 +204,13 @@ async function deleteCar(id) {
         alert("Failed to delete vehicle.");
     }
 }
+
+
+function validateVehicle(brand,model) {
+    if (!brand.trim() || !mode.trim()) {
+        alert("Please enter both brand and model.");
+        return false;
+    }
+    
+    return true;
+}
