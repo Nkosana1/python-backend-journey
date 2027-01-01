@@ -165,11 +165,11 @@ carForm.addEventListener("submit", async function(event) {
         carForm.reset();
         await fetchCars();
 
-        alert("Vehicle added successfully!");
+        showNotification("Vehicle added successfully!", "success");
 
     } catch (error) {
         console.error("Error:", error);
-        alert("Failed to add vehicle.");
+        showNotification("Failed to add vehicle.", "error");
     }
 });
 
@@ -196,20 +196,28 @@ async function deleteCar(id) {
 
         await fetchCars();
 
-        alert("Vehicle deleted successfully!");
+        showNotification("Vehicle deleted successfully!", "success");
 
     } catch (error) {
         console.error("Error:", error);
-        alert("Failed to delete vehicle.");
+        showNotification("Failed to delete vehicle.", "error");
     }
 }
 
 
 function validateVehicle(brand,model) {
     if (!brand.trim() || !model.trim()) {
-        alert("Please enter both brand and model.");
+        showNotification("Please enter both brand and model.", "error");
         return false;
     }
     
     return true;
+}
+
+
+function showNotification(message, type) {
+    const notification = document.getElementById("notification");
+
+    notification.textContent = message;
+    notification.className = type;
 }
