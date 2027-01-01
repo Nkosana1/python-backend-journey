@@ -142,8 +142,7 @@ carForm.addEventListener("submit", async function(event) {
     const brand = document.getElementById("brand").value.trim();
     const model = document.getElementById("model").value.trim();
 
-    if (!brand || !model) {
-        alert("Please enter a brand and model.");
+    if (!validateVehicle(brand, model)) {
         return;
     }
 
@@ -207,7 +206,7 @@ async function deleteCar(id) {
 
 
 function validateVehicle(brand,model) {
-    if (!brand.trim() || !mode.trim()) {
+    if (!brand.trim() || !model.trim()) {
         alert("Please enter both brand and model.");
         return false;
     }
