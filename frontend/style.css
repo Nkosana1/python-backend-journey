@@ -130,3 +130,11 @@ background-color: #334155;
     background-color: #991b1b;
     color: white;
 }
+
+#loading {
+    display: none;
+    text-align: center;
+    padding: 20px;
+    color:#60a5fa;
+    font-weight: bold;
+}

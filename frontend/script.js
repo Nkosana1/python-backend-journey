@@ -110,6 +110,10 @@ function renderCars(cars) {
 }
 
 async function fetchCars() {
+    const loading = document.getElementById("loading");
+
+    loading.style.display = "block";
+
     try {
         const response = await fetch(
             "http://127.0.0.1:8000/cars/db"
@@ -128,6 +132,8 @@ async function fetchCars() {
 
     } catch (error) {
         console.error("Error:", error);
+    } finally {
+        loading.style.display = "none";
     }
 }
 
