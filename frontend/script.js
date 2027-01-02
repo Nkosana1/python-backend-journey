@@ -214,10 +214,18 @@ function validateVehicle(brand,model) {
     return true;
 }
 
+let notificationTimer;
 
 function showNotification(message, type) {
     const notification = document.getElementById("notification");
 
     notification.textContent = message;
     notification.className = type;
+
+    clearTimeout(notificationTimer);
+
+    notificationTimer = setTimeout(() => {
+        notification.className = "";
+        notification.textContent = "";
+    }, 3000);
 }
